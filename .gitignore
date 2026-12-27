@@ -1,0 +1,6 @@
+*
+!/.gitignore
+!/README.md
+!/setup.sql
+!/performance.sql
+!/verify.py
