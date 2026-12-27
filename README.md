@@ -41,3 +41,7 @@ In Fabric Data Factory, land immutable scan batches, validate scan IDs and stabl
 Designed a Fabric Warehouse SLA model using SQL window functions and point-in-time tests. Identified a 16.67 percentage point reporting bias in the sample depot.
 
 All results use synthetic data. No production impact is claimed. Built for [Analyticliya](https://analyticliya.in/free-practice-tests).
+
+## Execution evidence
+
+Delivery.ipynb passed on Microsoft Fabric Spark and local Spark with 200,000 scans. Each of eight depots returned 12,500 due, 7,500 on time and 2,500 still open. Excluding open parcels inflates the rate from 60% to 75%. This run validates the notebook only. It does not test the separate Warehouse SQL runtime.
