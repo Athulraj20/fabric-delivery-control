@@ -45,3 +45,14 @@ All results use synthetic data. No production impact is claimed. Built for [Anal
 ## Execution evidence
 
 Delivery.ipynb passed on Microsoft Fabric Spark and local Spark with 200,000 scans. Each of eight depots returned 12,500 due, 7,500 on time and 2,500 still open. Excluding open parcels inflates the rate from 60% to 75%. This run validates the notebook only. It does not test the separate Warehouse SQL runtime.
+
+## Native SQL validation
+
+In a fresh Microsoft Fabric Warehouse on trial capacity, setup.sql and performance.sql succeeded together. Eight synthetic scans for six parcels produced the following results at minute 90.
+
+| Depot | Due | On time | Overdue | Late | SLA |
+|---|---:|---:|---:|---:|---:|
+| Kochi | 3 | 1 | 1 | 1 | 33.33% |
+| Pune | 2 | 2 | 0 | 0 | 100.00% |
+
+The minute 105 delivery remains invisible at cutoff, the parcel due exactly at minute 90 is excluded, and delivery exactly at the promise counts as on time. Reproduce by running setup once in an empty Warehouse and rerunning only performance.sql.
