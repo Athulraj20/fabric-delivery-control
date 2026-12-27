@@ -4,3 +4,6 @@
 !/setup.sql
 !/performance.sql
 !/verify.py
+
+!/Delivery.ipynb
+!/scale.py

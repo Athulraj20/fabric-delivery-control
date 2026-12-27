@@ -2,6 +2,19 @@
 
 Which depot needs intervention? A parcel can miss its promise before a delivery scan ever arrives. This Warehouse SQL model keeps overdue open parcels in the denominator.
 
+## Scale lab
+
+Import [Delivery.ipynb](Delivery.ipynb) into a Fabric PySpark notebook or run `python scale.py` with PySpark 3.5.6 and Java 17. No Lakehouse writes. Eight hubs each have 12,500 due parcels. Of 200,000 scans, 20,000 are duplicate deliveries. The latest scan per parcel yields 60% on time, 20% overdue and 20% late. Counting only completed deliveries inflates the rate to 75%. Ties here are identical copies. Use a source sequence to resolve real same-minute changes.
+
+```mermaid
+flowchart LR
+  N0["100k parcels"]
+  N1["200k scan events"]
+  N2["Window by parcel"]
+  N3["8 hub controls"]
+  N0 --> N1 --> N2 --> N3
+```
+
 ## Run the model
 
 Run `python verify.py` with Python 3.10+. It executes the same window and aggregation SQL in an in-memory SQLite database. No services or credentials are required.
