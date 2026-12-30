@@ -1,6 +1,6 @@
 # Why the worst depot can top your delivery leaderboard
 
-Two depots each owe customers ten deliveries by noon. North has six on-time deliveries, no confirmed late deliveries and four parcels still open. South has eight on-time deliveries and two confirmed late deliveries. A completed-only dashboard ranks North first.
+At 2 pm, dispatch reviews ten parcels per depot that were due by noon. North has six on-time deliveries, no confirmed late deliveries and four parcels still open. South has eight on-time deliveries and two confirmed late deliveries. A completed-only dashboard ranks North first.
 
 ## Ask which decision the report supports
 
@@ -35,6 +35,8 @@ Ask a reviewer to delete a late scan from a synthetic copy. The all-due KPI shou
 The exercise uses standard Python and synthetic counts. It tests metric semantics independently of the warehouse engine.
 
 ## Download and reproduce
+
+Run [the standalone SQLite query](depot-check.sql) in a local SQLite 3 editor. It creates no tables. Change the cutoff from 840 to 870 minutes after midnight. North receives a late delivery scan at 2:30 pm. Its completed-only score drops from 100% to 85.7%, while its all-due score stays at 60%. A repeat scan for parcel 1 should never increase the denominator. This SQL exercise is independent of the Fabric Warehouse setup.
 
 [Download the project ZIP](https://github.com/Athulraj20/fabric-delivery-control/archive/refs/heads/main.zip) or open the [single Python file](depot.py) and choose Download raw file. Run `python depot.py` from the extracted folder with Python 3.10 or later. No account, packages or cloud resources are required.
 
