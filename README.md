@@ -56,3 +56,5 @@ In a fresh Microsoft Fabric Warehouse on trial capacity, setup.sql and performan
 | Pune | 2 | 2 | 0 | 0 | 100.00% |
 
 The minute 105 delivery remains invisible at cutoff, the parcel due exactly at minute 90 is excluded, and delivery exactly at the promise counts as on time. Reproduce by running setup once in an empty Warehouse and rerunning only performance.sql.
+
+[Hands-on tutorial — How a depot scored 100% with two overdue parcels](TUTORIAL.md)
